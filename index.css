@@ -1,0 +1,154 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #fffef7;
+  color: #333;
+  overflow-x: hidden;
+}
+
+.header {
+  text-align: center;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+  animation: slideDown 2s ease-in-out;
+}
+
+.slogan {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.cta-button {
+  background-color: #ff5722;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  animation: pulse 2s infinite;
+}
+
+.cta-button:hover {
+  background-color: #e64a19;
+}
+
+.about, .menu, .testimonials {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.burger-list {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Flip Card Styling */
+.burger-item {
+  width: 180px;
+  height: 240px;
+}
+
+.flip-card {
+  background-color: transparent;
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.flip-card-front {
+  background: #fff;
+}
+
+.flip-card-front img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.flip-card-back {
+  background: #ffcc33;
+  color: #333;
+  transform: rotateY(180deg);
+}
+
+.footer {
+  text-align: center;
+  background: #222;
+  color: white;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes slideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5) translateY(-20px);
+  }
+}
+
+.cursor-flower {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  background-image: url('https://cdn-icons-png.flaticon.com/512/616/616408.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  animation: fadeOut 1s forwards;
+  z-index: 1000;
+}
